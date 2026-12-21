@@ -1,0 +1,34 @@
+# Secrets et variables d'environnement
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Dépendances et sorties de build
+node_modules/
+dist/
+build/
+.next/
+.astro/
+coverage/
+playwright-report/
+test-results/
+
+# Données locales et exports client
+private-data/
+client-data/
+exports/
+*.sqlite
+*.db
+
+# Système
+.DS_Store
+Thumbs.db
+*.log
+
+# Obsidian : garder la configuration personnelle locale hors du dépôt
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache/

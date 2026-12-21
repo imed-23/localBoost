@@ -1,0 +1,29 @@
+# Configuration locale du projet. Codex ne la charge que si le projet est approuvé.
+# Vérifie la compatibilité avec la version de Codex installée avant de l'utiliser.
+
+[agents]
+enabled = true
+
+[agents.planner]
+description = "Analyse le besoin, compare les options, prépare des plans et identifie les décisions. Ne modifie pas le code applicatif."
+config_file = "agents/planner.toml"
+
+[agents.designer]
+description = "Élabore l'architecture UX, les parcours, le contenu et les règles visuelles. Produit des recommandations indépendantes."
+config_file = "agents/designer.toml"
+
+[agents.implementer]
+description = "Construit les composants et fonctionnalités explicitement approuvés dans le workspace, en respectant AGENTS.md et les tests."
+config_file = "agents/implementer.toml"
+
+[agents.qa]
+description = "Exécute et conçoit des vérifications fonctionnelles, accessibilité, compatibilité et régressions. Rapporte des preuves."
+config_file = "agents/qa.toml"
+
+[agents.security_reviewer]
+description = "Effectue une revue sécurité et confidentialité en lecture seule. Signale les risques avec preuves et recommandations."
+config_file = "agents/security_reviewer.toml"
+
+[agents.release_reviewer]
+description = "Vérifie les critères de mise en production, sauvegarde, retour arrière, configuration et preuves. Ne déploie jamais."
+config_file = "agents/release_reviewer.toml"
