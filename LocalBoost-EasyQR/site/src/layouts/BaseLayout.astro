@@ -1,21 +1,24 @@
 ---
-const { title = 'LocalBoost — prototype', description = 'Prototype local de services numériques pour commerces et petites entreprises.', noindex = true } = Astro.props;
-const nav = [
+const { title = 'LocalBoost — prototype', description = 'Prototype local de services numériques pour commerces et petites entreprises.', noindex = true, lang = 'fr' } = Astro.props;
+const english = lang === 'en';
+const nav = english ? [{ href: '/en/services/', label: 'Services' }] : [
   { href: '/services/', label: 'Services' },
   { href: '/visibilite-locale/', label: 'Google local' },
   { href: '/easyqr/', label: 'EasyQR' },
   { href: '/tarifs/', label: 'Tarifs' },
 ];
 const path = Astro.url.pathname;
+const homeHref = english ? '/en/' : '/';
+const contactHref = english ? '/en/contact/' : '/contact/';
 ---
 <!doctype html>
-<html lang="fr">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#14213d" />
-    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale" content={english ? 'en_GB' : 'fr_FR'} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -26,23 +29,23 @@ const path = Astro.url.pathname;
     <title>{title}</title>
   </head>
   <body>
-    <a class="skip-link" href="#contenu">Aller au contenu</a>
-    <div class="prototype-notice">Prototype local · noms provisoires · pas un site publié</div>
+    <a class="skip-link" href="#contenu">{english ? 'Skip to content' : 'Aller au contenu'}</a>
+    <div class="prototype-notice">{english ? 'Preview · working names · not a public launch' : 'Prototype local · noms provisoires · pas un site publié'}</div>
     <header class="site-header">
-      <a class="brand" href="/" aria-label="LocalBoost, accueil"><span class="brand-mark" aria-hidden="true">L</span><span>LocalBoost<small>outils numériques de proximité</small></span></a>
-      <nav class="main-nav" aria-label="Navigation principale">
+      <a class="brand" href={homeHref} aria-label={english ? 'LocalBoost, home' : 'LocalBoost, accueil'}><span class="brand-mark" aria-hidden="true">L</span><span>LocalBoost<small>{english ? 'practical digital tools' : 'outils numériques de proximité'}</small></span></a>
+      <nav class="main-nav" aria-label={english ? 'Main navigation' : 'Navigation principale'}>
         {nav.map((item) => <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>)}
       </nav>
-      <a class="button button-small" href="/contact/"><span class="cta-full">Parler de mon projet</span><span class="cta-short">Contact</span></a>
+      <div class="header-actions"><a class="language-link" href={english ? '/' : '/en/'} lang={english ? 'fr' : 'en'}>{english ? 'Français' : 'English'}</a><a class="button button-small" href={contactHref}><span class="cta-full">{english ? 'Discuss a project' : 'Parler de mon projet'}</span><span class="cta-short">Contact</span></a></div>
     </header>
     <main id="contenu"><slot /></main>
     <footer class="site-footer">
       <div class="footer-main">
-        <div><a class="brand brand-footer" href="/">LocalBoost</a><p>Des outils numériques simples pour les petites entreprises.</p></div>
-        <nav aria-label="Liens de pied de page"><a href="/services/">Services</a><a href="/tarifs/">Tarifs de test</a><a href="/contact/">Contact</a></nav>
-        <nav aria-label="Informations légales"><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a></nav>
+        <div><a class="brand brand-footer" href={homeHref}>LocalBoost</a><p>{english ? 'Simple digital tools for small businesses.' : 'Des outils numériques simples pour les petites entreprises.'}</p></div>
+        <nav aria-label={english ? 'Footer links' : 'Liens de pied de page'}><a href={english ? '/en/services/' : '/services/'}>Services</a>{!english && <a href="/tarifs/">Tarifs de test</a>}<a href={contactHref}>Contact</a></nav>
+        <nav aria-label={english ? 'Legal information' : 'Informations légales'}>{english && <span class="legal-language-note">French legal pages</span>}<a href="/mentions-legales/">{english ? 'Legal notice (French)' : 'Mentions légales'}</a><a href="/confidentialite/">{english ? 'Privacy (French)' : 'Confidentialité'}</a></nav>
       </div>
-      <p class="footer-note">Prix indicatifs à tester. Démonstrations fictives. Aucun résultat Google ou commercial garanti.</p>
+      <p class="footer-note">{english ? 'Illustrative offers and prices only. Demonstrations are fictional. No Google ranking or commercial result is guaranteed.' : 'Prix indicatifs à tester. Démonstrations fictives. Aucun résultat Google ou commercial garanti.'}</p>
     </footer>
   </body>
 </html>
@@ -62,6 +65,9 @@ const path = Astro.url.pathname;
   .brand small { display: block; color: var(--muted); font-weight: 500; font-size: .68rem; letter-spacing: .01em; margin-top: .2rem; }
   .brand-mark { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; border-radius: .75rem; background: var(--ink); color: #fff; }
   .main-nav { display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.6rem); }
+  .header-actions { display: flex; align-items: center; gap: .75rem; }
+  .language-link { color: var(--ink); font-size: .82rem; font-weight: 700; }
+  .legal-language-note { color: var(--muted); font-size: .8rem; }
   .main-nav a, .site-footer nav a { color: var(--ink); font-size: .92rem; font-weight: 630; text-decoration: none; }
   .main-nav a[aria-current="page"] { color: var(--teal); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35rem; }
   .button { display: inline-flex; justify-content: center; align-items: center; min-height: 3rem; padding: .72rem 1.15rem; border: 2px solid var(--ink); border-radius: .65rem; background: var(--ink); color: #fff; text-decoration: none; font-weight: 720; line-height: 1.2; }
@@ -189,9 +195,10 @@ const path = Astro.url.pathname;
     .site-header, .container { width: calc(100% - 2rem); }
     .site-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
     .site-header > .brand { grid-column: 1; grid-row: 1; min-width: 0; }
-    .site-header > .button { grid-column: 2; grid-row: 1; width: 96px; max-width: 96px; min-height: 2.45rem; padding: .45rem .6rem; font-size: .78rem; white-space: nowrap; text-align: center; }
-    .site-header > .button .cta-full { display: none; }
-    .site-header > .button .cta-short { display: inline; }
+    .site-header > .header-actions { grid-column: 2; grid-row: 1; }
+    .site-header > .header-actions > .button { width: 76px; max-width: 76px; min-height: 2.45rem; padding: .45rem .5rem; font-size: .78rem; white-space: nowrap; text-align: center; }
+    .site-header > .header-actions > .button .cta-full { display: none; }
+    .site-header > .header-actions > .button .cta-short { display: inline; }
     .main-nav { grid-column: 1 / -1; grid-row: 2; order: 0; }
     .brand { font-size: 1rem; }
     .brand small { font-size: .6rem; }
