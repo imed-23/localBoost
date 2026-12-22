@@ -1,0 +1,25 @@
+<div class="qr-art" data-qr-demo>
+  <img alt="QR code du menu fictif EasyQR" width="220" height="220" />
+</div>
+<p class="demo-footnote" role="status" data-qr-status>Préparation du QR code…</p>
+<script>
+  import QRCode from 'qrcode';
+  document.querySelectorAll('[data-qr-demo]').forEach(async (box) => {
+    const image = box.querySelector('img');
+    const status = box.parentElement?.querySelector('[data-qr-status]') ?? box.nextElementSibling;
+    const target = new URL('/easyqr/demo/', window.location.origin).toString();
+    if (!image) return;
+    try {
+      image.src = await QRCode.toDataURL(target, {
+      errorCorrectionLevel: 'Q',
+      margin: 2,
+      width: 220,
+      color: { dark: '#14213d', light: '#ffffff' },
+      });
+      if (status) status.textContent = 'QR prêt.';
+    } catch {
+      image.alt = 'QR code indisponible; utilisez le bouton pour ouvrir le menu';
+      if (status) status.textContent = 'QR indisponible; ouvrez le menu avec le bouton.';
+    }
+  });
+</script>

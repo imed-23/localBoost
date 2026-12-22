@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OfferCard from '../../components/OfferCard.astro';
+import CTA from '../../components/CTA.astro';
+import { offers, categories } from '../../data/offers.js';
+---
+<BaseLayout title="Tarifs indicatifs | LocalBoost" description="Hypothèses de tarifs de test avec contenu et limites indicatifs.">
+  <header class="page-hero"><div class="container"><span class="eyebrow">Transparence sur le périmètre</span><h1>Tarifs de test indicatifs.</h1><p class="lead">Ces prix sont des hypothèses de lancement, à recalculer selon le temps réel, les coûts externes, les taxes et les informations du projet.</p></div></header>
+  <section class="container section"><div class="notice"><strong>Frais éventuels séparés :</strong> nom de domaine, outil tiers, impression et frais de paiement ne sont pas inclus sauf mention écrite au devis. Les abonnements sont indiqués par mois; les autres montants sont ponctuels.</div></section>
+  {categories.map((category) => <section class="container section" style="padding-top:1rem"><h2>{category}</h2><div class="price-grid">{offers.filter((offer) => offer.category === category).map((offer) => <OfferCard offer={offer} />)}</div></section>)}
+  <CTA title="Un besoin qui ne correspond pas exactement à une offre ?" text="Le périmètre et les frais éventuels sont précisés avant de démarrer." />
+</BaseLayout>

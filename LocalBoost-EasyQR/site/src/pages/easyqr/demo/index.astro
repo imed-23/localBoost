@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import QRCodeDemo from '../../../components/QRCodeDemo.astro';
+---
+<BaseLayout title="Menu de démonstration | EasyQR" description="Exemple fictif de menu mobile interactif." noindex={true}>
+  <header class="page-hero"><div class="container"><span class="eyebrow">Expérience EasyQR</span><h1>Un menu pensé pour le téléphone.</h1><p class="lead">Exemple entièrement fictif : les noms, plats, prix, ingrédients et informations sont inventés pour illustrer la navigation.</p><span class="demo-label">Démonstration fictive — ne pas utiliser comme menu réel</span></div></header>
+  <section class="container section grid-2" style="align-items:start">
+    <div><div class="menu-preview" style="max-width:520px"><span class="eyebrow">Café des exemples</span><h2 style="font-size:2rem;margin:.5rem 0">Carte de démonstration</h2><p class="menu-sub" style="text-align:left">Contenu fictif · exemple d’affichage mobile</p><div class="menu-filters" role="group" aria-label="Filtrer les articles du menu"><button class="filter-button" type="button" data-menu-filter="tout" aria-pressed="true">Tout voir</button><button class="filter-button" type="button" data-menu-filter="boissons" aria-pressed="false">Boissons</button><button class="filter-button" type="button" data-menu-filter="plats" aria-pressed="false">À manger</button></div><div class="demo-menu-grid" aria-live="polite"><article class="demo-menu-item" data-menu-item="boissons"><span><strong>Café filtre</strong><small>Boisson chaude · exemple</small></span><strong>3,00 €</strong></article><article class="demo-menu-item" data-menu-item="boissons"><span><strong>Citronnade</strong><small>Boisson fraîche · exemple</small></span><strong>4,00 €</strong></article><article class="demo-menu-item" data-menu-item="plats"><span><strong>Tartine du jardin</strong><small>Légumes · ingrédients à valider</small></span><strong>9,00 €</strong></article><article class="demo-menu-item" data-menu-item="plats"><span><strong>Gâteau du jour</strong><small>Allergènes à renseigner</small></span><strong>5,00 €</strong></article></div></div><p class="notice" style="margin-top:1rem">Sur un vrai menu, le restaurateur confirme chaque prix, ingrédient, allergène et traduction avant publication.</p></div>
+    <aside class="card"><span class="eyebrow">QR de cette page</span><h2 style="font-size:1.55rem;margin-top:.4rem">Le même lien, en QR code.</h2><div class="qr-showcase"><div><QRCodeDemo /><p class="demo-footnote">Cette image encode l’adresse de la page actuelle.</p></div><p>Sur le prototype local, le QR ne peut être ouvert que depuis le même ordinateur. Après hébergement, un téléphone pourra le scanner.</p></div><a class="button button-secondary button-small" href="/easyqr/">Retour à EasyQR</a></aside>
+  </section>
+  <script>
+    const filters = [...document.querySelectorAll('[data-menu-filter]')];
+    const entries = [...document.querySelectorAll('[data-menu-item]')];
+    filters.forEach((button) => button.addEventListener('click', () => {
+      const filter = button.dataset.menuFilter;
+      filters.forEach((candidate) => candidate.setAttribute('aria-pressed', String(candidate === button)));
+      entries.forEach((entry) => { entry.hidden = filter !== 'tout' && entry.dataset.menuItem !== filter; });
+    }));
+  </script>
+</BaseLayout>

@@ -20,6 +20,19 @@ LocalBoost est la marque principale envisagée. EasyQR est une gamme spécialis�
 7. Si une vérification échoue, corriger ou déclarer explicitement le blocage. Ne jamais prétendre qu'un test, audit, déploiement ou contrôle a réussi sans preuve observée.
 8. Arrêter à la fin de la phase demandée. Ne pas enchaîner automatiquement vers la suivante.
 
+## Protocole obligatoire pour chaque modification
+
+Appliquer ce protocole à chaque tâche, même si elle ne touche qu'un seul fichier :
+
+1. **Cadrage :** préciser l'objectif, le périmètre, les fichiers prévus, les hypothèses, les risques et les critères de réussite avant de modifier.
+2. **Réflexion indépendante :** lancer des agents IA aux rôles distincts avant le code : un agent de conception/revue fonctionnelle, un agent d'implémentation ou de revue technique, et un agent sécurité. Leur donner des demandes précises et sans chevauchement. Si les agents ne sont pas disponibles, effectuer ces trois revues successivement dans la session et noter cette limite.
+3. **Implémentation :** le coordinateur principal intègre les propositions, vérifie les conflits et reste responsable des changements. Un seul agent à la fois peut modifier un fichier; les agents de sécurité et de revue restent en lecture seule sauf demande explicite.
+4. **Vérification :** exécuter les contrôles réellement adaptés aux fichiers modifiés (au minimum compilation/build pour le code applicatif, vérifications fonctionnelles et revue de sécurité). Ne pas marquer une tâche terminée si un contrôle pertinent manque ou échoue; documenter le blocage.
+5. **Revue finale :** demander une revue indépendante des changements et examiner les différences, la sortie des contrôles et les régressions possibles.
+6. **Traçabilité :** après chaque tâche, mettre à jour le journal et le backlog avec les rôles effectués, les fichiers touchés, les commandes, les résultats observés et les limites restantes.
+
+Ne jamais lancer plusieurs agents sur la même modification simultanément. Les agents ne remplacent ni les vérifications exécutées ni les approbations humaines obligatoires.
+
 ## Architecture et simplicité
 
 - Privilégier une architecture simple, maintenable, documentée et adaptée à un débutant.

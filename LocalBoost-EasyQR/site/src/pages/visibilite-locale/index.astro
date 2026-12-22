@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OfferCard from '../../components/OfferCard.astro';
+import CTA from '../../components/CTA.astro';
+import { offers } from '../../data/offers.js';
+const local = offers.filter((offer) => offer.category === 'Visibilité locale');
+---
+<BaseLayout title="Visibilité locale | LocalBoost" description="Audit et aide à la mise à jour des informations de présence locale, sans promesse de classement.">
+  <header class="page-hero"><div class="container"><span class="eyebrow">Informations claires et cohérentes</span><h1>Votre présence locale, expliquée simplement.</h1><p class="lead">Un diagnostic ou une aide à la mise à jour de votre fiche, à partir de vos informations et avec votre validation.</p></div></header>
+  <section class="container section"><h2>Ce qui peut être inclus</h2><div class="price-grid">{local.map((offer) => <OfferCard offer={offer} />)}</div></section>
+  <section class="section section-soft"><div class="container grid-2"><div><span class="eyebrow">Notre limite</span><h2>Pas de promesse de position ou de résultat.</h2><p>Les classements et la visibilité dépendent de nombreux facteurs. Nous pouvons clarifier les informations et vous fournir un plan d’actions, sans garantir une position Google, des appels ou des avis.</p></div><div class="notice"><strong>Vous gardez le contrôle.</strong><p>Le compte reste au nom de l’établissement. Vous validez les changements avant leur application et partagez les accès de collaborateur nécessaires sans communiquer votre mot de passe principal.</p></div></div></section>
+  <CTA />
+</BaseLayout>

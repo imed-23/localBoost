@@ -1,0 +1,14 @@
+---
+import OfferPreview from './OfferPreview.astro';
+const { offer } = Astro.props;
+---
+<article class="card offer-card">
+  <OfferPreview offer={offer} />
+  <div class="offer-meta">{offer.category} · {offer.audience}</div>
+  <h3>{offer.name}</h3>
+  <p>{offer.problem}</p>
+  <div class="offer-bottom">
+    <div class="price">{offer.price} <small>{offer.unit}</small></div>
+    <ul class="limits"><li>{offer.deliverable}</li><li>{offer.limits}</li></ul>
+  </div>
+</article>

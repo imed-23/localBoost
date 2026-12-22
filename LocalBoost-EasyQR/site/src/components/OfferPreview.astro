@@ -1,0 +1,90 @@
+---
+const { offer } = Astro.props;
+
+const previews = {
+  'mini-site': { kind: 'web', label: 'Mini-site', title: 'Une page pour votre activité', detail: 'Services · zone · contact' },
+  'landing-page': { kind: 'web', label: 'Page d’offre', title: 'Une offre, une action', detail: 'Présentation · bouton contact' },
+  'audit-google': { kind: 'audit', label: 'Extrait de diagnostic', title: 'Points à vérifier', detail: 'Horaires · services · photos' },
+  'optimisation-google': { kind: 'profile', label: 'Fiche locale', title: 'Informations cohérentes', detail: 'À relire avec le propriétaire' },
+  'suivi-google': { kind: 'calendar', label: 'Suivi mensuel', title: 'Actions du mois', detail: 'Préparer · valider · publier' },
+  'menu-qr': { kind: 'menu', label: 'Menu mobile', title: 'Carte de démonstration', detail: 'Boissons · plats · prix à valider' },
+  'menu-qr-langues': { kind: 'menu', label: 'Menu multilingue', title: 'Menu · FR / EN', detail: 'Traductions à relire' },
+  'qr-avis': { kind: 'qr', label: 'QR de démonstration', title: 'Lien officiel d’avis', detail: 'Illustration non scannable' },
+  whatsapp: { kind: 'message', label: 'WhatsApp Business', title: 'Réponse préparée', detail: 'Aucun message n’est envoyé' },
+  catalogue: { kind: 'catalogue', label: 'Catalogue mobile', title: 'Produits et services', detail: 'Contenus fournis par le client' },
+  'carte-numerique': { kind: 'contact', label: 'Carte numérique', title: 'Coordonnées utiles', detail: 'Lien · téléphone · horaires' },
+  fidélité: { kind: 'loyalty', label: 'Carte fidélité', title: 'Avancement illustratif', detail: 'Solution tierce à choisir' },
+  'carte-membre': { kind: 'member', label: 'Carte de membre', title: 'Carte numérique', detail: 'Aucune donnée réelle' },
+  campagne: { kind: 'calendar', label: 'Campagne préparée', title: 'Contenus à valider', detail: 'Aucun envoi automatique' },
+  automatisation: { kind: 'flow', label: 'Workflow illustratif', title: 'Une tâche répétitive', detail: 'Déclencheur · action · contrôle' },
+};
+
+const preview = previews[offer.slug] ?? { kind: 'web', label: 'Aperçu illustratif', title: offer.name, detail: 'Exemple à adapter ensemble' };
+---
+<figure class="offer-preview" aria-label={`Aperçu illustratif : ${preview.label}`}>
+  <figcaption><span>Aperçu fictif</span><strong>{preview.label}</strong></figcaption>
+  <div class:list={['preview-surface', `preview-${preview.kind}`]} aria-hidden="true">
+    <div class="preview-window"><i></i><i></i><i></i></div>
+    <strong class="preview-title">{preview.title}</strong>
+    <span class="preview-detail">{preview.detail}</span>
+    {preview.kind === 'audit' && <div class="preview-rows"><i></i><i></i><i></i></div>}
+    {preview.kind === 'menu' && <div class="preview-rows"><i></i><i></i></div>}
+    {preview.kind === 'profile' && <span class="preview-status">À valider</span>}
+    {preview.kind === 'message' && <div class="preview-bubble">Bonjour, voici les informations utiles.</div>}
+    {preview.kind === 'catalogue' && <div class="preview-tiles"><i></i><i></i><i></i></div>}
+    {preview.kind === 'qr' && <div class="preview-qr"><i></i><i></i><i></i></div>}
+    {preview.kind === 'loyalty' && <div class="preview-stamps"><i></i><i></i><i></i><i></i><i></i></div>}
+    {preview.kind === 'member' && <div class="preview-member"><i></i><i></i></div>}
+    {preview.kind === 'calendar' && <div class="preview-calendar"><i></i><i></i><i></i></div>}
+    {preview.kind === 'flow' && <div class="preview-flow"><i></i><b>→</b><i></i><b>→</b><i></i></div>}
+  </div>
+</figure>
+
+<style>
+  .offer-preview { margin: 0 0 1rem; overflow: hidden; border: 1px solid #dbe4e1; border-radius: .85rem; background: #f6f8f7; }
+  figcaption { display: flex; justify-content: space-between; gap: .5rem; padding: .55rem .7rem; color: #475569; font-size: .72rem; }
+  figcaption strong { color: #14213d; }
+  .preview-surface { position: relative; min-height: 122px; overflow: hidden; padding: .8rem; border-top: 1px solid #dbe4e1; background: linear-gradient(135deg, #fff 20%, #edf6f3 100%); }
+  .preview-window { display: flex; gap: .25rem; margin-bottom: .45rem; }
+  .preview-window i { width: .34rem; height: .34rem; border-radius: 50%; background: #9db4ad; }
+  .preview-title, .preview-detail { display: block; }
+  .preview-title { max-width: 29ch; color: #14213d; font-size: .85rem; }
+  .preview-detail { margin-top: .2rem; color: #475569; font-size: .7rem; }
+  .preview-surface::after { position: absolute; right: 1rem; bottom: .8rem; width: .48rem; height: .48rem; border-radius: 50%; background: #0f766e; content: ''; animation: offer-pulse 2.8s ease-in-out infinite; }
+  .preview-rows { display: grid; gap: .28rem; width: 72%; margin-top: .6rem; }
+  .preview-rows i { height: .35rem; border: 1px solid #dbe4e1; border-radius: 99px; background: linear-gradient(90deg, #0f766e 0 62%, #fff 62%); transform-origin: left; animation: preview-progress 2.4s ease-in-out infinite alternate; }
+  .preview-rows i:nth-child(2) { width: 82%; background: linear-gradient(90deg, #0f766e 0 45%, #fff 45%); }
+  .preview-rows i:nth-child(3) { width: 66%; background: linear-gradient(90deg, #0f766e 0 76%, #fff 76%); }
+  .preview-rows i:nth-child(2) { animation-delay: .35s; }
+  .preview-rows i:nth-child(3) { animation-delay: .7s; }
+  .preview-status { display: inline-block; margin-top: .55rem; padding: .16rem .45rem; border-radius: 99px; background: #e5f3ef; color: #075c56; font-size: .68rem; font-weight: 700; }
+  .preview-bubble { width: fit-content; max-width: 75%; margin-top: .5rem; padding: .38rem .55rem; border-radius: .65rem .65rem .65rem .15rem; background: #e5f3ef; color: #14213d; font-size: .67rem; animation: preview-message 3.4s ease-in-out infinite; }
+  .preview-tiles { display: flex; gap: .35rem; margin-top: .6rem; }
+  .preview-tiles i { width: 2rem; height: 1.35rem; border: 1px solid #dbe4e1; border-radius: .3rem; background: #fff; }
+  .preview-qr { position: absolute; right: 1rem; top: 1rem; width: 2.6rem; height: 2.6rem; border: .3rem solid #fff; outline: 1px solid #dbe4e1; background: repeating-conic-gradient(#14213d 0 25%, #fff 0 50%) 0 / .55rem .55rem; overflow: hidden; }
+  .preview-qr::after { position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: #0f766e; content: ''; animation: preview-scan 2.5s ease-in-out infinite alternate; }
+  .preview-stamps, .preview-member, .preview-calendar, .preview-flow { display: flex; align-items: center; gap: .35rem; margin-top: .6rem; }
+  .preview-stamps i { width: .85rem; height: .85rem; border: 1px solid #0f766e; border-radius: 50%; background: #d7eee7; animation: preview-stamp 2.6s ease-in-out infinite alternate; }
+  .preview-stamps i:nth-child(2) { animation-delay: .25s; }
+  .preview-stamps i:nth-child(3) { animation-delay: .5s; }
+  .preview-stamps i:nth-child(4) { animation-delay: .75s; }
+  .preview-member i { width: 2rem; height: 1rem; border-radius: .2rem; background: #14213d; }
+  .preview-member i + i { width: 3.2rem; background: #d8e6e1; }
+  .preview-calendar i { width: 1.2rem; height: 1.15rem; border-radius: .2rem; background: #dbece6; box-shadow: inset 0 -.28rem #0f766e; animation: preview-calendar 2.8s ease-in-out infinite alternate; }
+  .preview-calendar i:nth-child(2) { animation-delay: .4s; }
+  .preview-calendar i:nth-child(3) { animation-delay: .8s; }
+  .preview-flow i { width: 1.35rem; height: 1.05rem; border: 1px solid #a9c5bb; border-radius: .25rem; background: #fff; animation: preview-node 2.8s ease-in-out infinite alternate; }
+  .preview-flow i:nth-of-type(2) { animation-delay: .4s; }
+  .preview-flow i:nth-of-type(3) { animation-delay: .8s; }
+  .preview-flow b { color: #0f766e; font-size: .75rem; }
+  @keyframes offer-pulse { 50% { transform: translateY(-2px); opacity: .55; } }
+  @keyframes preview-progress { to { transform: scaleX(.64); } }
+  @keyframes preview-message { 50% { transform: translateY(-2px); } }
+  @keyframes preview-scan { to { top: calc(100% - 2px); } }
+  @keyframes preview-stamp { to { transform: scale(.86); opacity: .55; } }
+  @keyframes preview-calendar { to { transform: translateY(-2px); } }
+  @keyframes preview-node { to { background: #d7eee7; } }
+  @media (prefers-reduced-motion: reduce) {
+    .preview-surface::after, .preview-rows i, .preview-bubble, .preview-qr::after, .preview-stamps i, .preview-calendar i, .preview-flow i { animation: none; }
+  }
+</style>

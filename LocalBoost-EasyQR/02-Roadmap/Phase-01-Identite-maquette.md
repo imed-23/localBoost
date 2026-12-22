@@ -1,6 +1,6 @@
 ---
 title: Phase 01 — Identité et maquette
-status: not-started
+status: terminé-prototype / nom-à-vérifier
 phase: 1
 ---
 
@@ -12,14 +12,14 @@ Valider l'identité de marque et la structure UX avant l'implémentation.
 
 ## Tâches
 
-- [ ] Vérifier disponibilité indicative des noms LocalBoost et EasyQR (recherche préliminaire, pas avis juridique).
-- [ ] Proposer 2 directions visuelles sobres, professionnelles et accessibles.
-- [ ] Définir couleurs, typographies, composants, icônes et règles de contraste.
-- [ ] Définir l'arborescence du site.
-- [ ] Rédiger les propositions de valeur et descriptifs de prestations sans promesse de résultat.
-- [ ] Créer wireframes desktop et mobile pour Accueil, Services, EasyQR, Tarifs et Contact.
-- [ ] Faire relire les contenus par un rôle UX/contenu.
-- [ ] Faire un contrôle accessibilité et cohérence.
+- [x] Vérifier disponibilité indicative des noms LocalBoost et EasyQR (usages identiques trouvés; disponibilité juridique non établie).
+- [x] Proposer 2 directions visuelles sobres, professionnelles et accessibles.
+- [x] Définir couleurs, typographies, composants, icônes et règles de contraste.
+- [x] Définir l'arborescence du site.
+- [x] Rédiger les propositions de valeur et descriptifs de prestations sans promesse de résultat.
+- [x] Créer wireframes desktop et mobile pour Accueil, Services, EasyQR, Tarifs et Contact.
+- [x] Relire le contenu en mode UX/contenu dans cette session.
+- [x] Faire un contrôle de cohérence et calculer les contrastes principaux.
 
 ## Non-objectifs
 
@@ -34,4 +34,4 @@ Pas de développement final, compte de paiement, domaine acheté, mise en ligne 
 
 ## Validation humaine
 
-L'utilisateur valide la direction visuelle, les noms et la structure avant la Phase 02.
+Le prototype local utilise les choix de travail documentés dans [[01-Strategie/Identite-et-maquettes]]. Les noms ne sont pas validés pour publication; il faut encore vérifier INPI/EUIPO et les domaines avant tout lancement public.

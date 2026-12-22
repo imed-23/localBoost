@@ -16,6 +16,8 @@ Confirmer le problème, l'étendue, l'urgence, les contenus disponibles, les dro
 
 Envoyer un devis qui décrit livrables, limites, nombre de corrections, calendrier, prix, frais supplémentaires, propriété des comptes et support. Obtenir l'accord avant travail.
 
+Le client conserve la propriété de ses comptes, de son domaine et de ses contenus. Le prestataire reçoit seulement les accès temporaires ou de gestionnaire nécessaires, par invitation et avec les droits minimaux; aucun mot de passe principal n'est demandé.
+
 ## Étape 4 — Onboarding
 
 Utiliser [[08-Templates/Modele-fiche-client]]. Demander un partage sécurisé ou une invitation de gestionnaire pour les comptes nécessaires. Ne jamais demander les mots de passe.

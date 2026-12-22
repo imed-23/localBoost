@@ -1,0 +1,57 @@
+---
+import QRCodeDemo from './QRCodeDemo.astro';
+---
+<section class="container section showcase-section" id="demos" aria-labelledby="experience-title">
+  <div class="showcase">
+    <div class="showcase-head"><div><span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Essayez les exemples</span><h2 id="experience-title">Un aperçu concret, tout de suite.</h2></div><span class="demo-label">Démonstrations fictives</span></div>
+    <div class="demo-tabs" role="tablist" aria-label="Choisir un aperçu" hidden>
+      <button class="demo-tab" id="tab-site" role="tab" aria-selected="true" aria-controls="panel-site" tabindex="0">Mini-site artisan</button>
+      <button class="demo-tab" id="tab-audit" role="tab" aria-selected="false" aria-controls="panel-audit" tabindex="-1">Audit local</button>
+      <button class="demo-tab" id="tab-qr" role="tab" aria-selected="false" aria-controls="panel-qr" tabindex="-1">Menu QR</button>
+      <button class="demo-tab" id="tab-complement" role="tab" aria-selected="false" aria-controls="panel-complement" tabindex="-1">Compléments</button>
+    </div>
+    <div class="demo-panel" id="panel-site" role="tabpanel" aria-labelledby="tab-site">
+      <div class="demo-site"><div class="demo-browser" aria-hidden="true"><i></i><i></i><i></i><span class="demo-address">atelier-exemple.invalid</span></div><div class="artisan-mock"><div><span class="eyebrow">Atelier fictif · exemple</span><h3>Un travail soigné, près de chez vous.</h3><p>Une page claire pour présenter un métier, ses services et le moyen de contact.</p><a class="button button-small" href="/demo-artisan/">Visiter la démo</a></div><div class="mock-sun float-gentle" aria-hidden="true">Atelier<br />&amp; savoir-faire</div></div></div>
+    </div>
+    <div class="demo-panel" id="panel-audit" role="tabpanel" aria-labelledby="tab-audit">
+      <span class="eyebrow">Exemple d’analyse · établissement inventé</span><h3>Un diagnostic lisible, sans note magique.</h3><p class="lead">Le rapport montre ce qui peut être vérifié et propose des actions concrètes. Il ne prédit pas de classement Google.</p><div class="audit-list"><div class="audit-item"><strong>Informations</strong><span>Vérifier cohérence des horaires et coordonnées.</span></div><div class="audit-item"><strong>Services</strong><span>Décrire les prestations dans les mots des clients.</span></div><div class="audit-item"><strong>Photos</strong><span>Remplacer les visuels manquants par des photos autorisées.</span></div></div><p style="margin-top:1rem"><a class="button button-small button-secondary" href="/demo-audit/">Voir l’exemple de rapport</a></p>
+    </div>
+    <div class="demo-panel" id="panel-qr" role="tabpanel" aria-labelledby="tab-qr">
+      <div class="qr-showcase"><div><span class="eyebrow">Exemple de menu mobile</span><h3>Scannez ou ouvrez le menu de démonstration.</h3><p class="lead">La page s’adapte à un écran de téléphone et permet de parcourir les catégories.</p><a class="button button-small" href="/easyqr/demo/">Ouvrir le menu</a><p class="demo-footnote">En aperçu local, le QR ne s’ouvre que sur cet ordinateur. Depuis un téléphone, il fonctionnera après hébergement public.</p></div><QRCodeDemo /></div>
+    </div>
+    <div class="demo-panel" id="panel-complement" role="tabpanel" aria-labelledby="tab-complement">
+      <div class="artisan-mock"><div><span class="eyebrow">Exemple illustratif · sans envoi</span><h3>Un catalogue ou une réponse utile, facile à retrouver.</h3><p>Je peux préparer des contenus mobiles, des réponses rapides ou un petit workflow après avoir compris et validé le besoin.</p><a class="button button-small button-secondary" href="/services/">Voir les offres complémentaires</a></div><div class="audit-list" aria-hidden="true"><div class="audit-item"><strong>Catalogue</strong><span>Produits et informations validés</span></div><div class="audit-item"><strong>Réponse rapide</strong><span>Préparée, jamais envoyée seule</span></div><div class="audit-item"><strong>Étape répétée</strong><span>Décrite avant automatisation</span></div></div></div>
+    </div>
+  </div>
+</section>
+<script>
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const tablist = document.querySelector('[role="tablist"]');
+  tablist?.removeAttribute('hidden');
+  tabs.forEach((tab) => {
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    if (panel) panel.hidden = tab.getAttribute('aria-selected') !== 'true';
+  });
+  const selectTab = (next) => {
+    tabs.forEach((tab, index) => {
+      const selected = tab === next;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !selected;
+    });
+    next.focus();
+  };
+  tabs.forEach((tab, index) => tab.addEventListener('click', () => selectTab(tab)));
+  tablist?.addEventListener('keydown', (event) => {
+    const current = tabs.indexOf(document.activeElement);
+    let next = current;
+    if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    selectTab(tabs[next]);
+  });
+</script>

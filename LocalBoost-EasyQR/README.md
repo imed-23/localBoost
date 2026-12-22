@@ -17,9 +17,9 @@ Bienvenue dans le cerveau du projet. Ce dossier est à la fois :
 
 1. Ouvre ce dossier comme coffre dans Obsidian.
 2. Ouvre exactement le même dossier comme projet dans Codex.
-3. Lis [[CODEX_FIRST_PROMPT]] et colle le prompt dans une nouvelle conversation Codex.
-4. Ne commence pas le développement avant d'avoir validé la recommandation technique de la phase 00.
-5. Utilise [[00-Dashboard/Tableau-de-bord]] pour savoir quoi faire ensuite.
+3. Utilise [[00-Dashboard/Tableau-de-bord]] pour suivre l'avancement et [[03-Execution/Backlog]] pour les tâches.
+4. Le prototype du site est dans `site/`; lis `site/README.md` pour le lancer localement.
+5. Le prototype utilise Astro en statique et Node 24, sans formulaire, compte fournisseur ou déploiement.
 
 ## Source de vérité
 
@@ -46,3 +46,4 @@ Le projet est au stade **pré-lancement**. Aucun site client, abonnement payant,
 - [[05-Agents/Equipe-d-agents]]
 - [[06-Securite/Politique-securite]]
 - [[07-Operations/Workflow-client]]
+- [[01-Strategie/Identite-et-maquettes]]

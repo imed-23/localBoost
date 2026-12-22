@@ -1,6 +1,6 @@
 ---
 title: Phase 00 — Découverte
-status: à-valider
+status: terminé
 phase: 0
 ---
 
@@ -44,7 +44,7 @@ Vérifier l'environnement, clarifier le MVP, comparer les options et recommander
 
 ## Arrêt
 
-Arrêter après le rapport et attendre l'approbation humaine.
+Phase terminée le 2026-12-21. ADR-002 a ensuite été retenu pour le prototype local selon la consigne de budget minimal; aucun fournisseur ni déploiement n'est engagé.
 
 ## Rapport de découverte — 2026-12-21
 

@@ -7,16 +7,16 @@ tags: [dashboard, pilotage]
 # Tableau de bord LocalBoost × EasyQR
 
 > [!important] Prochaine action
-> Lire [[02-Roadmap/Phase-00-Decouverte]] et valider/refuser la recommandation Astro + Cloudflare. Ne pas commencer le code avant la décision d'architecture.
+> Terminer d'abord le site : positionnement Strasbourg + distance ajouté; Astro statique est compatible avec Cloudflare Pages. Réglages consignés. Avant l'URL preview, pousser le site sur une branche GitHub et connecter le compte Cloudflare; ne pas fusionner la PR.
 
 ## État
 
 - [x] Phase 00 — Découverte et recommandation technique rédigée; validation humaine en attente
-- [ ] Phase 01 — Identité et maquettes
-- [ ] Phase 02 — Site vitrine LocalBoost
-- [ ] Phase 03 — Démonstrations mini-site, Google et EasyQR
-- [ ] Phase 04 — Processus commercial et livraison
-- [ ] Phase 05 — Premiers pilotes clients
+- [x] Phase 01 — Maquettes prêtes pour prototype; noms à vérifier avant publication
+- [ ] Phase 02 — Site vitrine : 11 pages et 15 aperçus; réglages Pages documentés, build local validé. Version anglaise, preview Cloudflare, coordonnées, mentions, domaine et test téléphone réel restent en attente
+- [ ] Phase 03 — Trois démos complètes et 4e aperçu illustratif intégrés; scan QR mobile et captures permanentes de portfolio restent à faire
+- [ ] Phase 04 — Modèles de qualification, devis, livraison et fichiers créés; formulaire, conditions de service et règles de conservation restent à décider ou valider
+- [ ] Phase 05 — Pilote préparé; segment hypothétique, kit de suivi et trame de démo prêts; zone, conservation et démarrage à décider
 - [ ] Phase 06 — Automatisations après validation manuelle
 - [ ] Phase 07 — Sécurisation et lancement public
 

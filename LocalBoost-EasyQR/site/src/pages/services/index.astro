@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OfferCard from '../../components/OfferCard.astro';
+import CTA from '../../components/CTA.astro';
+import { offers, categories } from '../../data/offers.js';
+---
+<BaseLayout title="Services numériques | LocalBoost" description="Des sites, de la visibilité locale et des outils simples pour les petites entreprises.">
+  <header class="page-hero"><div class="container"><span class="eyebrow">À Strasbourg et à distance selon le projet</span><h1>Les services</h1><p class="lead">Pour les professionnels à Strasbourg comme ailleurs. Les missions à distance en France et à l’international sont étudiées selon le service, la langue, les outils et le fuseau horaire. Chaque proposition précise le public concerné, le livrable et ses limites. Les prix affichés restent des hypothèses à tester.</p></div></header>
+  {categories.map((category) => <section class="container section" id={category.toLowerCase().replaceAll(' ', '-')}><h2>{category}</h2><div class="price-grid">{offers.filter((offer) => offer.category === category).map((offer) => <OfferCard offer={offer} />)}</div></section>)}
+  <CTA />
+</BaseLayout>

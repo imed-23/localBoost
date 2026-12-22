@@ -43,10 +43,10 @@ Exemples à examiner : Astro ou un framework équivalent, TypeScript, composants
 
 ## Recommandation Phase 00 — à valider
 
-Recommandation provisoire : Astro en génération statique et hébergement statique Cloudflare pour le MVP, sans backend. Garder les contenus du site marketing LocalBoost, des démos client fictives et des pages EasyQR dans des ensembles séparés. Utiliser un lien de contact simple au premier prototype; choisir un fournisseur de formulaire ensuite si le besoin est confirmé.
+Choix retenu pour le prototype local : Astro en génération statique, sans backend, compte fournisseur ni abonnement. Hébergement statique gratuit envisagé seulement après validation des noms et des mentions. Garder les contenus du site marketing, des démos fictives et des pages menu dans des ensembles séparés. Utiliser un lien de contact simple tant que les coordonnées réelles ne sont pas confirmées.
 
 Motif : les pages et menus structurés se répètent mieux avec des modèles et données séparées, tandis que le code et les contenus restent versionnables. Limite : demande plus d'apprentissage qu'un éditeur visuel et les contenus ne sont pas modifiables par le client sans intervention. Comparaison et sources : [[02-Roadmap/Phase-00-Decouverte]].
 
 ## Décisions non prises
 
-Astro/Cloudflare, le fournisseur de formulaire, le domaine, le paiement, l'email, la fidélité et l'IA ne sont pas validés. La stack attend la réponse de l'utilisateur.
+Le choix d'un hébergeur, le fournisseur de formulaire, le domaine, le paiement, l'email, la fidélité et l'IA restent non décidés. Le prototype local ne dépend d'aucun compte externe.
